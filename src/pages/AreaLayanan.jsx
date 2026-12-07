@@ -1,100 +1,187 @@
+import { useState } from "react";
+import { MapPin, CheckCircle2, ArrowRight } from "lucide-react";
 import "../css/AreaLayanan.css";
 import "../css/AreaLayananResponsive.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import BaliMap from "../components/BaliMap";
+
+const SERVICE_AREAS = [
+  {
+    id: "denpasar",
+    name: "Denpasar",
+    districts: [
+      "Denpasar Barat",
+      "Denpasar Timur",
+      "Denpasar Utara",
+      "Denpasar Selatan",
+    ],
+  },
+  {
+    id: "badung",
+    name: "Badung",
+    districts: [
+      "Kuta",
+      "Kuta Utara",
+      "Kuta Selatan",
+      "Mengwi",
+      "Abiansemal",
+      "Petang",
+    ],
+  },
+  {
+    id: "tabanan",
+    name: "Tabanan",
+    districts: [
+      "Tabanan",
+      "Kediri",
+      "Kerambitan",
+      "Selemadeg",
+      "Baturiti",
+      "Penebel",
+      "Marga",
+    ],
+  },
+  {
+    id: "gianyar",
+    name: "Gianyar",
+    districts: [
+      "Gianyar",
+      "Blahbatuh",
+      "Sukawati",
+      "Tampaksiring",
+      "Ubud",
+      "Tegallalang",
+      "Payangan",
+    ],
+  },
+  {
+    id: "klungkung",
+    name: "Klungkung",
+    districts: [
+      "Klungkung",
+      "Banjarangkan",
+      "Dawan",
+    ],
+  },
+  {
+    id: "karangasem",
+    name: "Karangasem",
+    districts: [
+      "Candidasa",
+      "Padangbai",
+    ],
+  },
+];
 
 function AreaLayanan() {
+  const [selectedAreaId, setSelectedAreaId] = useState("denpasar");
+
+  const activeArea =
+    SERVICE_AREAS.find((area) => area.id === selectedAreaId) || SERVICE_AREAS[0];
+
+  const whatsappUrl = `https://wa.me/6281934362988?text=${encodeURIComponent(
+    `Halo Bali Sunaran, saya ingin menanyakan ketersediaan layanan di area ${activeArea.name}.`
+  )}`;
+
   return (
     <>
       <Navbar />
 
-      <section className="area-layanan">
+      <main className="area-layanan">
+        <div className="area-container">
+          <div className="area-layout">
+            <div className="area-info">
+              <header className="area-header">
+                <h2>Area Layanan Kami</h2>
+                <h1>Bali Sunaran</h1>
+                <p className="area-deskripsi">
+                  Lihat jangkauan layanan kami yang siap membantu kebutuhan
+                  kuras limbah dan sedot WC untuk rumah, villa, restoran, hotel,
+                  dan tempat usaha Anda di Bali.
+                </p>
+              </header>
 
-        <h2>Area Layanan Kami</h2>
-        <h1>Bali Sunaran</h1>
+              <div className="area-selector">
+                <span className="area-label">PILIH AREA</span>
 
-        <p className="area-deskripsi">
-          Bali Sunaran melayani kuras limbah dan sedot WC di lebih dari
-          30 area di Bali. Layanan tersedia untuk rumah, villa,
-          restoran, hotel, dan tempat usaha. Area layanan mencakup:
-        </p>
+                <div className="area-pills" role="tablist" aria-label="Pilih Area Layanan">
+                  {SERVICE_AREAS.map((area) => {
+                    const isActive = area.id === activeArea.id;
+                    return (
+                      <button
+                        key={area.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`area-pill ${isActive ? "is-active" : ""}`}
+                        onClick={() => setSelectedAreaId(area.id)}
+                      >
+                        {area.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-        <div className="area-grid">
+              <div className="area-detail-card" role="tabpanel">
+                <div className="area-detail-header">
+                  <div className="area-detail-identity">
+                    <div className="area-icon-badge" aria-hidden="true">
+                      <MapPin size={22} />
+                    </div>
 
-          <div className="area-card">
-            <h3>DENPASAR</h3>
+                    <div>
+                      <span className="area-detail-label">AREA TERPILIH</span>
+                      <h3>{activeArea.name}</h3>
+                    </div>
+                  </div>
 
-            <ul>
-              <li>Denpasar Barat</li>
-              <li>Denpasar Timur</li>
-              <li>Denpasar Utara</li>
-              <li>Denpasar Selatan</li>
-            </ul>
+                  <span className="area-count-badge">
+                    {activeArea.districts.length} Area
+                  </span>
+                </div>
+
+                <div className="area-detail-divider" />
+
+                <ul
+                  className={`area-district-list ${
+                    activeArea.districts.length > 4 ? "is-two-col" : ""
+                  }`}
+                >
+                  {activeArea.districts.map((district) => (
+                    <li key={district}>
+                      <CheckCircle2 size={16} className="district-icon" aria-hidden="true" />
+                      <span>{district}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="area-detail-footer">
+                  <span className="area-not-found">Tidak menemukan area Anda?</span>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="area-cta-link"
+                  >
+                    <span>Tanyakan ketersediaan</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="area-map-panel">
+              <BaliMap
+                selectedArea={activeArea.id}
+                onSelectArea={setSelectedAreaId}
+              />
+            </div>
           </div>
-
-          <div className="area-card">
-            <h3>BADUNG</h3>
-
-            <ul>
-              <li>Kuta</li>
-              <li>Kuta Utara</li>
-              <li>Kuta Selatan</li>
-              <li>Mengwi</li>
-              <li>Abiansemal</li>
-              <li>Petang</li>
-            </ul>
-          </div>
-
-          <div className="area-card">
-            <h3>KLUNGKUNG</h3>
-
-            <ul>
-              <li>Klungkung</li>
-              <li>Banjarangkan</li>
-              <li>Dawan</li>
-            </ul>
-          </div>
-
-          <div className="area-card">
-            <h3>TABANAN</h3>
-
-            <ul>
-              <li>Tabanan</li>
-              <li>Kediri</li>
-              <li>Kerambitan</li>
-              <li>Selemadeg</li>
-              <li>Baturiti</li>
-              <li>Penebel</li>
-              <li>Marga</li>
-            </ul>
-          </div>
-
-          <div className="area-card">
-            <h3>GIANYAR</h3>
-
-            <ul>
-              <li>Gianyar</li>
-              <li>Blahbatuh</li>
-              <li>Sukawati</li>
-              <li>Tampaksiring</li>
-              <li>Ubud</li>
-              <li>Tegallalang</li>
-              <li>Payangan</li>
-            </ul>
-          </div>
-
-          <div className="area-card">
-            <h3>KARANGASEM</h3>
-
-            <ul>
-              <li>Candidasa</li>
-              <li>Padangbai</li>
-            </ul>
-          </div>
-
         </div>
-
-      </section>
+      </main>
 
       <Footer />
     </>

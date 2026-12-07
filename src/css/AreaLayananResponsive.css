@@ -1,51 +1,114 @@
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
   .area-layanan {
-    padding-top: 105px;
-    padding-bottom: 55px;
+    padding-top: 120px;
   }
 
-  .area-layanan h1 {
-    margin-bottom: 10;
-    font-size: clamp(28px, 9vw, 36px);
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
-.area-layanan h2 {
-    font-size: 18px;
-    margin-bottom: 8px;
-  }
-
-  .area-deskripsi {
-    font-size: 14px;
-    padding:10px;
-  }
-
-  .area-grid {
+  .area-layout {
     grid-template-columns: 1fr;
-    gap: 22px;
-    margin-top: 40px;
+    gap: 36px;
   }
 
-  .area-card {
-    min-height: 0;
-    padding: 26px 18px;
+  .area-info {
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
   }
 
-  .area-card h3 {
-    font-size: 28px;
-    margin-bottom: 22px;
-  }
-
-  .area-card li {
-    font-size: 18px;
-    margin-bottom: 12px;
+  .area-map-panel {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
-  .area-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+@media (max-width: 768px) {
+  .area-layanan {
+    padding-top: 105px;
+    padding-bottom: 20px;
+  }
+
+  .area-header h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .area-header h1 {
+    font-size: clamp(32px, 9vw, 40px);
+    margin-bottom: 14px;
+  }
+
+  .area-deskripsi {
+    font-size: 14.5px;
+    margin-bottom: 22px;
+  }
+
+  .area-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .area-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .area-pill {
+    flex: 0 0 auto;
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+
+  .area-detail-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .area-detail-header h3 {
+    font-size: 20px;
+  }
+
+  .area-district-list {
+    min-height: 0;
+  }
+
+  .area-district-list.is-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .area-district-list li {
+    font-size: 14.5px;
+  }
+
+  .bali-map-wrapper {
+    padding: 14px 10px 12px;
+    border-radius: 18px;
+  }
+
+  .map-dot {
+    width: 7px;
+    height: 7px;
+    border-width: 1.5px;
+  }
+
+  .map-dot.is-active {
+    width: 9px;
+    height: 9px;
+  }
+
+  .map-pin-btn {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .map-legend {
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 12px;
+  }
+
+  .legend-item {
+    font-size: 11px;
   }
 }
