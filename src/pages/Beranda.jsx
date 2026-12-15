@@ -4,9 +4,8 @@ import "../css/Beranda.css";
 import "../css/BerandaResponsive.css";
 import "../css/LandingPage.css";
 import "../css/LandingPageResponsive.css";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import clickSound from "../assets/Suara klik.mp3";
 
 import truk from "../assets/truk new.png";
@@ -29,48 +28,79 @@ import peralatan from "../assets/om kd su peralatan.png";
 import respon from "../assets/om kd su respon.png";
 import harga from "../assets/om kd su harga.png";
 
+const STATS_DATA = [
+  { target: 999, digits: 3, suffix: "+", label: "Pelanggan Dilayani" },
+  { target: 10, digits: 2, suffix: "+", label: "Tahun Pengalaman" },
+  { target: 30, digits: 2, suffix: "+", label: "Area Layanan di Bali" },
+  { target: 24, digits: 2, suffix: "", label: "Jam Layanan" },
+];
+
+const STATS_DURATION_MS = 2000;
+
+function easeOutQuart(t) {
+  return 1 - Math.pow(1 - t, 4);
+}
+
 
 function Beranda() {
-  const layananCarouselRef = useRef(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-
-  const updateCarouselButtons = useCallback(() => {
-    const carousel = layananCarouselRef.current;
-
-    if (!carousel) return;
-
-    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
-
-    setCanScrollLeft(carousel.scrollLeft > 2);
-    setCanScrollRight(carousel.scrollLeft < maxScrollLeft - 2);
-  }, []);
+  const statsRef = useRef(null);
+  const [hasAnimatedStats, setHasAnimatedStats] = useState(false);
+  const [statCounts, setStatCounts] = useState(() => STATS_DATA.map(() => 0));
 
   useEffect(() => {
-    const carousel = layananCarouselRef.current;
+    const section = statsRef.current;
+    if (!section || hasAnimatedStats) return;
 
-    if (!carousel) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasAnimatedStats(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
 
-    updateCarouselButtons();
-    window.addEventListener("resize", updateCarouselButtons);
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasAnimatedStats]);
 
-    return () => window.removeEventListener("resize", updateCarouselButtons);
-  }, [updateCarouselButtons]);
+  useEffect(() => {
+    if (!hasAnimatedStats) return;
 
-  const scrollLayanan = (direction) => {
-    const carousel = layananCarouselRef.current;
-    const firstCard = carousel?.firstElementChild;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if (!carousel || !firstCard) return;
+    let rafId = 0;
+    let startTime = null;
 
-    const gap = parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
-    const scrollDistance = firstCard.getBoundingClientRect().width + gap;
+    const tick = (timestamp) => {
+      if (prefersReducedMotion) {
+        setStatCounts(STATS_DATA.map((item) => item.target));
+        return;
+      }
 
-    carousel.scrollBy({
-      left: direction * scrollDistance,
-      behavior: "smooth",
-    });
-  };
+      if (startTime === null) {
+        startTime = timestamp;
+      }
+
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / STATS_DURATION_MS, 1);
+      const eased = easeOutQuart(progress);
+
+      setStatCounts(
+        STATS_DATA.map((item) => Math.round(item.target * eased))
+      );
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [hasAnimatedStats]);
 
   const scrollKeWhyUs = () => {
     const element = document.getElementById("why-us");
@@ -126,27 +156,17 @@ function Beranda() {
    Stats informasi
 ========================= */}
 
-      <section className="stats"  id="why-us">
+      <section className="stats" id="why-us" ref={statsRef}>
         <div className="container">
-          <div className="kartu-informasi">
-            <h2>999+</h2>
-            <p>Pelanggan Dilayani</p>
-          </div>
-
-          <div className="kartu-informasi">
-            <h2>10+</h2>
-            <p>Tahun Pengalaman</p>
-          </div>
-
-          <div className="kartu-informasi">
-            <h2>30+</h2>
-            <p>Area Layanan di Bali</p>
-          </div>
-
-          <div className="kartu-informasi">
-            <h2>24</h2>
-            <p>Jam Layanan</p>
-          </div>
+          {STATS_DATA.map((stat, index) => (
+            <div className="kartu-informasi" key={stat.label}>
+              <h2>
+                {String(statCounts[index]).padStart(stat.digits, "0")}
+                {stat.suffix}
+              </h2>
+              <p>{stat.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -239,67 +259,41 @@ function Beranda() {
         <div className="container">
           <h1>Layanan Kami</h1>
 
-          <div className="layanan-carousel">
-            <button
-              type="button"
-              className="layanan-arrow layanan-arrow-left"
-              aria-label="Layanan sebelumnya"
-              disabled={!canScrollLeft}
-              onClick={() => scrollLayanan(-1)}
-            >
-              <FaChevronLeft />
-            </button>
-
-            <div
-              className="layanan-grid"
-              ref={layananCarouselRef}
-              onScroll={updateCarouselButtons}
-            >
-              <Link to="/layanan" className="layanan-link">
-                <div className="layanan-card">
-                  <img src={gambar1} alt="Kuras Limbah" />
-                  <h3>Kuras Limbah</h3>
-                </div>
-              </Link>
-
+          <div className="layanan-grid">
+            <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <Link to="/layanan" className="layanan-link">
-                  <img src={gambar2} alt="Kuras Septic Tank" />
-                  <h3>Kuras Septic Tank</h3>
-                </Link>
+                <img src={gambar1} alt="Kuras Limbah" />
+                <h3>Kuras Limbah</h3>
               </div>
+            </Link>
 
+            <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <Link to="/layanan" className="layanan-link">
-                  <img src={gambar3} alt="Saluran Mampet" />
-                  <h3>Mengatasi Saluran Mampet</h3>
-                </Link>
+                <img src={gambar2} alt="Kuras Septic Tank" />
+                <h3>Kuras Septic Tank</h3>
               </div>
+            </Link>
 
+            <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <Link to="/layanan" className="layanan-link">
-                  <img src={gambar4} alt="WC Buntu" />
-                  <h3>Mengatasi Closet / WC Buntu</h3>
-                </Link>
+                <img src={gambar3} alt="Saluran Mampet" />
+                <h3>Mengatasi Saluran Mampet</h3>
               </div>
+            </Link>
 
+            <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <Link to="/layanan" className="layanan-link">
-                  <img src={gambar5} alt="Grease Trap" />
-                  <h3>Mengatasi Wastafel Tersumbat</h3>
-                </Link>
+                <img src={gambar4} alt="WC Buntu" />
+                <h3>Mengatasi Closet / WC Buntu</h3>
               </div>
-            </div>
+            </Link>
 
-            <button
-              type="button"
-              className="layanan-arrow layanan-arrow-right"
-              aria-label="Layanan berikutnya"
-              disabled={!canScrollRight}
-              onClick={() => scrollLayanan(1)}
-            >
-              <FaChevronRight />
-            </button>
+            <Link to="/layanan" className="layanan-link">
+              <div className="layanan-card">
+                <img src={gambar5} alt="Wastafel Tersumbat" />
+                <h3>Mengatasi Wastafel Tersumbat</h3>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
