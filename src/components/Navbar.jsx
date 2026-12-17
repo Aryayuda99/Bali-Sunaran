@@ -3,24 +3,12 @@ import "../css/NavbarResponsive.css";
 import logo from "../assets/bali_sunaran_logo_transparent.webp";
 import { NavLink, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import clickSound from "../assets/Suara klik.mp3";
 
 function Navbar({ transparent = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
-
-  const playClickSound = () => {
-  const audio = new Audio(clickSound);
-  audio.volume = 0.5;
-  audio.play().catch(() => {});
-};
-
-const handleHubungiClick = () => {
-  playClickSound();
-  closeMenu();
-};
 
   useEffect(() => {
     if (!transparent) return;
@@ -70,11 +58,11 @@ const handleHubungiClick = () => {
         </li>
 
         <li className="mobile-contact">
-          <NavLink to="/hubungikami" onClick={handleHubungiClick}>Hubungi Kami</NavLink>
+          <NavLink to="/hubungikami" onClick={closeMenu}>Hubungi Kami</NavLink>
         </li>
       </ul>
 
-      <Link to="/hubungikami" onClick={handleHubungiClick}>
+      <Link to="/hubungikami" onClick={closeMenu}>
         <button>Hubungi Kami</button>
       </Link>
     </nav>
