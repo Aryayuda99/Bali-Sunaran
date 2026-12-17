@@ -6,7 +6,6 @@ import "../css/LandingPage.css";
 import "../css/LandingPageResponsive.css";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import clickSound from "../assets/Suara klik.mp3";
 
 import truk from "../assets/truk new.webp";
 
@@ -110,12 +109,6 @@ function Beranda() {
     });
   };
 
-  const playClickSound = () => {
-  const audio = new Audio(clickSound);
-  audio.volume = 0.4;
-  audio.play();
-};
-
   return (
     <>
       <Navbar/>
@@ -135,8 +128,7 @@ function Beranda() {
             </button>
 
             <Link to="/hubungikami">
-            <button className="btn-hubungi"
-            onClick={playClickSound}>
+            <button className="btn-hubungi">
               Hubungi Kami
             </button>
             </Link>
