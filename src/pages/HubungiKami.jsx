@@ -1,8 +1,8 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-import teknisi from "../assets/om kd su animasi 2.png";
-import ornamen from "../assets/ornamen.png";
+import teknisi from "../assets/om kd su animasi 2.webp";
+import ornamen from "../assets/ornamen.webp";
 
 import "../css/HubungiKami.css";
 import "../css/HubungiKamiResponsive.css";
@@ -49,12 +49,19 @@ function HubungiKami() {
                 src={ornamen}
                 alt=""
                 className="ornamen"
+                width={612}
+                height={546}
+                decoding="async"
               />
 
               <img
                 src={teknisi}
                 alt="Bali Sunaran"
                 className="teknisi"
+                width={520}
+                height={780}
+                decoding="async"
+                fetchPriority="high"
               />
             </div>
 

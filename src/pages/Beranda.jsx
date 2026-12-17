@@ -8,25 +8,24 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import clickSound from "../assets/Suara klik.mp3";
 
-import truk from "../assets/truk new.png";
+import truk from "../assets/truk new.webp";
 
-import gambar1 from "../assets/Kuras Limbah ChatGPT Image Jun 8, 2026, 04_20_14 PM.png";
-import gambar2 from "../assets/Kuras Septic Tank ChatGPT Image Jun 8, 2026, 03_27_56 PM.png";
-import gambar3 from "../assets/Atasi Saluran Mampet ChatGPT Image Jun 8, 2026, 04_20_20 PM.png";
-import gambar4 from "../assets/Atasi Kloset Buntu ChatGPT Image Jun 8, 2026, 04_20_25 PM.png";
-import gambar5 from "../assets/Atasi Wastafel Tersumbat ChatGPT Image Jun 8, 2026, 04_20_30 PM.png";
+import gambar1 from "../assets/kuras-limbah-card.webp";
+import gambar2 from "../assets/kuras-septic-tank-card.webp";
+import gambar3 from "../assets/atasi-saluran-mampet-card.webp";
+import gambar4 from "../assets/atasi-kloset-buntu-card.webp";
+import gambar5 from "../assets/atasi-wastafel-tersumbat-card.webp";
 
-import foto1 from "../assets/testimoni1.jpeg";
-import foto2 from "../assets/testimoni2.jpeg";
-import foto3 from "../assets/testimoni3.jpeg";
-import foto4 from "../assets/testimoni4.jpeg";
-import foto5 from "../assets/testimoni5.jpeg";
+import foto1 from "../assets/testimoni1.webp";
+import foto2 from "../assets/testimoni2.webp";
+import foto3 from "../assets/testimoni3.webp";
+import foto4 from "../assets/testimoni4.webp";
 
-import om from "../assets/om kd su new.png";
-import berpengalaman from "../assets/om kd su berpengalaman.png";
-import peralatan from "../assets/om kd su peralatan.png";
-import respon from "../assets/om kd su respon.png";
-import harga from "../assets/om kd su harga.png";
+import om from "../assets/om kd su new.webp";
+import berpengalaman from "../assets/om kd su berpengalaman.webp";
+import peralatan from "../assets/om kd su peralatan.webp";
+import respon from "../assets/om kd su respon.webp";
+import harga from "../assets/om kd su harga.webp";
 
 const STATS_DATA = [
   { target: 999, digits: 3, suffix: "+", label: "Pelanggan Dilayani" },
@@ -145,7 +144,14 @@ function Beranda() {
         </div>
 
         <div className="hero-kanan">
-        <img src={truk} alt="truk" />
+        <img
+          src={truk}
+          alt="Armada truk Bali Sunaran"
+          width={485}
+          height={440}
+          decoding="async"
+          fetchPriority="high"
+        />
         </div>
 
 
@@ -193,6 +199,10 @@ function Beranda() {
                 src={berpengalaman}
                 alt="berpengalaman"
                 className="why-icon"
+                width={240}
+                height={360}
+                loading="lazy"
+                decoding="async"
               />
 
               <h3>Berpengalaman</h3>
@@ -208,6 +218,10 @@ function Beranda() {
                 src={peralatan}
                 alt="peralatan"
                 className="why-icon"
+                width={240}
+                height={360}
+                loading="lazy"
+                decoding="async"
               />
 
               <h3>Peralatan Memadai</h3>
@@ -223,6 +237,10 @@ function Beranda() {
                 src={respon}
                 alt="respon"
                 className="why-icon"
+                width={240}
+                height={360}
+                loading="lazy"
+                decoding="async"
               />
 
               <h3>Respon Cepat</h3>
@@ -238,6 +256,10 @@ function Beranda() {
                 src={harga}
                 alt="harga"
                 className="why-icon"
+                width={240}
+                height={360}
+                loading="lazy"
+                decoding="async"
               />
 
               <h3>Harga Jelas</h3>
@@ -262,35 +284,35 @@ function Beranda() {
           <div className="layanan-grid">
             <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <img src={gambar1} alt="Kuras Limbah" />
+                <img src={gambar1} alt="Kuras Limbah" width={420} height={560} loading="lazy" decoding="async" />
                 <h3>Kuras Limbah</h3>
               </div>
             </Link>
 
             <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <img src={gambar2} alt="Kuras Septic Tank" />
+                <img src={gambar2} alt="Kuras Septic Tank" width={420} height={560} loading="lazy" decoding="async" />
                 <h3>Kuras Septic Tank</h3>
               </div>
             </Link>
 
             <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <img src={gambar3} alt="Saluran Mampet" />
+                <img src={gambar3} alt="Saluran Mampet" width={420} height={560} loading="lazy" decoding="async" />
                 <h3>Mengatasi Saluran Mampet</h3>
               </div>
             </Link>
 
             <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <img src={gambar4} alt="WC Buntu" />
+                <img src={gambar4} alt="WC Buntu" width={420} height={560} loading="lazy" decoding="async" />
                 <h3>Mengatasi Closet / WC Buntu</h3>
               </div>
             </Link>
 
             <Link to="/layanan" className="layanan-link">
               <div className="layanan-card">
-                <img src={gambar5} alt="Wastafel Tersumbat" />
+                <img src={gambar5} alt="Wastafel Tersumbat" width={420} height={560} loading="lazy" decoding="async" />
                 <h3>Mengatasi Wastafel Tersumbat</h3>
               </div>
             </Link>
@@ -310,7 +332,7 @@ function Beranda() {
     <div className="testimoni-grid">
 
       <div className="testimoni-card">
-        <img src={foto1} alt="Komang" />
+        <img src={foto1} alt="Komang" width={200} height={200} loading="lazy" decoding="async" />
 
         <h3>Komang's</h3>
         <span>Denpasar Barat</span>
@@ -325,7 +347,7 @@ function Beranda() {
       </div>
 
       <div className="testimoni-card">
-        <img src={foto2} alt="pramudya" />
+        <img src={foto2} alt="pramudya" width={200} height={200} loading="lazy" decoding="async" />
 
         <h3>Pramudya</h3>
         <span>Klungkung</span>
@@ -340,7 +362,7 @@ function Beranda() {
       </div>
 
       <div className="testimoni-card">
-        <img src={foto3} alt="Putu Emud" />
+        <img src={foto3} alt="Putu Emud" width={200} height={200} loading="lazy" decoding="async" />
 
         <h3>Hason</h3>
         <span>Denpasar Timur</span>
@@ -353,7 +375,7 @@ function Beranda() {
       </div>
 
       <div className="testimoni-card">
-        <img src={foto4} alt="Hason" />
+        <img src={foto4} alt="Hason" width={200} height={200} loading="lazy" decoding="async" />
 
         <h3>Tujack</h3>
         <span>Dalung</span>
@@ -390,7 +412,7 @@ function Beranda() {
     <div className="tentang-content">
 
       <div className="tentang-foto">
-        <img src={om} alt="Made Sutawan" />
+        <img src={om} alt="Made Sutawan" width={700} height={933} loading="lazy" decoding="async" />
 
         <h3>Made Sutawan</h3>
         <span>Founder Bali Sunaran</span>

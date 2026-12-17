@@ -109,5 +109,7 @@
   z-index: 2;
 
   width: 500px;
+  height: auto;
+  display: block;
   border-radius: 12px;
 }

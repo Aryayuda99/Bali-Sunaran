@@ -1,5 +1,5 @@
 import "./WhatsAppFloat.css";
-import { Link } from "react-router-dom";
+import { FaWhatsapp } from "react-icons/fa";
 
 function WhatsAppFloat() {
   return (
@@ -8,11 +8,9 @@ function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       className="wa-float"
+      aria-label="Chat WhatsApp Bali Sunaran"
     >
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/220/220236.png"
-        alt="WhatsApp"
-      />
+      <FaWhatsapp className="wa-icon" aria-hidden="true" />
     </a>
   );
 }
