@@ -3,11 +3,6 @@
   min-height: 100vh;
 }
 
-@font-face {
-  font-family: "Tektur";
-  src: url("./assets/font/Tektur-VariableFont_wdth\,wght.ttf") format("truetype");
-}
-
 * {
   margin: 0;
   padding: 0;

@@ -111,6 +111,9 @@ function BaliMap({ selectedArea, onSelectArea }) {
           src="/Peta-Bali.jpg"
           alt="Peta area layanan Bali Sunaran di Pulau Bali"
           className="bali-map-image"
+          width={750}
+          height={472}
+          decoding="async"
         />
 
         <svg

@@ -3,7 +3,7 @@ import "../css/TentangKamiResponsive.css"
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-import om from "../assets/om kd su new.png";
+import om from "../assets/om kd su new.webp";
 
 function TentangKami() {
   return (
@@ -19,7 +19,7 @@ function TentangKami() {
           <div className="tentang-content">
       
             <div className="tentang-foto">
-              <img src={om} alt="Made Sutawan" />
+              <img src={om} alt="Made Sutawan" width={700} height={933} decoding="async" fetchPriority="high" />
       
               <h3>Made Sutawan</h3>
               <span>Founder Bali Sunaran</span>

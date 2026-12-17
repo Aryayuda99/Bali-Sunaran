@@ -5,12 +5,11 @@ import "../css/LayananResponsive.css"
 
 import { Link } from "react-router-dom";
 
-import mentahan from "../assets/mentahan.png";
-import kuras from "../assets/Kuras Septic Tank ChatGPT Image Jun 8, 2026, 03_27_56 PM.png";
-import limbah from "../assets/Kuras Limbah ChatGPT Image Jun 8, 2026, 04_20_14 PM.png";
-import saluran from "../assets/Atasi Saluran Mampet ChatGPT Image Jun 8, 2026, 04_20_20 PM.png";
-import kloset from "../assets/Atasi Kloset Buntu ChatGPT Image Jun 8, 2026, 04_20_25 PM.png";
-import wastafel from "../assets/Atasi Wastafel Tersumbat ChatGPT Image Jun 8, 2026, 04_20_30 PM.png";
+import kuras from "../assets/kuras-septic-tank.webp";
+import limbah from "../assets/kuras-limbah.webp";
+import saluran from "../assets/atasi-saluran-mampet.webp";
+import kloset from "../assets/atasi-kloset-buntu.webp";
+import wastafel from "../assets/atasi-wastafel-tersumbat.webp";
 
 function Layanan() {
   return (
@@ -24,7 +23,7 @@ function Layanan() {
 
     <section className="nama-layanan">
         <div className="layanan-gambar">
-            <img className="mentahan" src={kuras} alt="gambar" />
+            <img className="mentahan" src={kuras} alt="Kuras Septic Tank Penuh" width={720} height={960} decoding="async" fetchPriority="high" />
         </div>
 
         <div className="teks">
@@ -63,7 +62,7 @@ function Layanan() {
 
     <section className="nama-layanan">
         <div className="layanan-gambar">
-            <img className="mentahan" src={limbah} alt="gambar" />
+            <img className="mentahan" src={limbah} alt="Kuras Limbah" width={720} height={960} loading="lazy" decoding="async" />
         </div>
 
         <div className="teks">
@@ -102,7 +101,7 @@ function Layanan() {
 
     <section className="nama-layanan">
         <div className="layanan-gambar">
-            <img className="mentahan" src={saluran} alt="gambar" />
+            <img className="mentahan" src={saluran} alt="Atasi Saluran Mampet" width={720} height={960} loading="lazy" decoding="async" />
         </div>
 
         <div className="teks">
@@ -141,7 +140,7 @@ function Layanan() {
 
     <section className="nama-layanan">
         <div className="layanan-gambar">
-            <img className="mentahan" src={kloset} alt="gambar" />
+            <img className="mentahan" src={kloset} alt="Atasi Kloset Buntu" width={720} height={960} loading="lazy" decoding="async" />
         </div>
 
         <div className="teks">
@@ -180,7 +179,7 @@ function Layanan() {
 
     <section className="nama-layanan">
         <div className="layanan-gambar">
-            <img className="mentahan" src={wastafel} alt="gambar" />
+            <img className="mentahan" src={wastafel} alt="Atasi Wastafel Tersumbat" width={720} height={960} loading="lazy" decoding="async" />
         </div>
 
         <div className="teks">

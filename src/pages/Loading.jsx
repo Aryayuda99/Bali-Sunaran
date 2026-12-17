@@ -1,6 +1,6 @@
 import "../css/Loading.css";
 
-import truk from "../assets/loading om kd su.png";
+import truk from "../assets/loading om kd su.webp";
 
 function Loading() {
   return (

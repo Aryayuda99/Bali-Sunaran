@@ -1,6 +1,6 @@
 import "./Footer.css";
 import "../css/FooterResponsive.css";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 import { Link } from "react-router-dom";
 import {
   FaEnvelope,
@@ -23,7 +23,7 @@ function Footer() {
 
       <div className="footer-main">
         <div className="footer-about">
-          <img src={logo} alt="Logo Bali Sunaran" />
+          <img src={logo} alt="Logo Bali Sunaran" width={480} height={320} loading="lazy" decoding="async" />
 
           <p>
             Bali Sunaran merupakan salah satu jasa kuras limbah yang berada

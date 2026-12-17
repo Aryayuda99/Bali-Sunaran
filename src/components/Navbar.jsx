@@ -1,6 +1,6 @@
 import "./Navbar.css";
 import "../css/NavbarResponsive.css";
-import logo from "../assets/bali_sunaran_logo_transparent.png";
+import logo from "../assets/bali_sunaran_logo_transparent.webp";
 import { NavLink, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import clickSound from "../assets/Suara klik.mp3";
@@ -38,7 +38,7 @@ const handleHubungiClick = () => {
   
   return (
     <nav className={`${transparentClass}${menuOpen ? " menu-open" : ""}`}>
-      <img className="logo" src={logo} alt="logo" />
+      <img className="logo" src={logo} alt="Logo Bali Sunaran" width={320} height={213} decoding="async" fetchPriority="high" />
 
       <button
         className="menu-toggle"
