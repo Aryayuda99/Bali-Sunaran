@@ -3,7 +3,15 @@
     padding: 10px 16px;
   }
 
-  .navbar .logo {
+  .navbar.scrolled {
+    top: 10px;
+    width: calc(100% - 24px);
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  .navbar .logo,
+  .navbar.scrolled .logo {
     width: 62px;
     flex-shrink: 0;
   }
@@ -59,6 +67,11 @@
     backdrop-filter: blur(12px);
   }
 
+  .navbar.scrolled .nav-links {
+    left: 0;
+    right: 0;
+  }
+
   .navbar .nav-links.open {
     display: flex;
   }
@@ -109,7 +122,14 @@
     padding: 12px 28px;
   }
 
-  .navbar .logo {
+  .navbar.scrolled {
+    top: 12px;
+    width: calc(100% - 32px);
+    padding: 10px 22px;
+  }
+
+  .navbar .logo,
+  .navbar.scrolled .logo {
     width: 82px;
   }
 
