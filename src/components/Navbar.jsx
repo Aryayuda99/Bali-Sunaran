@@ -11,21 +11,25 @@ function Navbar({ transparent = false }) {
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    if (!transparent) return;
-
     const handleScroll = () => setScrolled(window.scrollY > 40);
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [transparent]);
+  }, []);
 
-  const transparentClass = transparent && !scrolled ? "navbar transparent" : "navbar";
+  const navClassName = [
+    "navbar",
+    transparent && !scrolled ? "transparent" : "",
+    scrolled ? "scrolled" : "",
+    menuOpen ? "menu-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-  
   return (
-    <nav className={`${transparentClass}${menuOpen ? " menu-open" : ""}`}>
+    <nav className={navClassName}>
       <img className="logo" src={logo} alt="Logo Bali Sunaran" width={320} height={213} decoding="async" fetchPriority="high" />
 
       <button
