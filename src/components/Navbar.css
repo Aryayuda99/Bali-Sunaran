@@ -22,16 +22,16 @@
 
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.36) 100%
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.52) 100%
   );
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(13, 21, 30, 0.08);
 
   box-shadow:
     0 4px 20px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   transition:
     top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -43,6 +43,7 @@
     box-shadow 0.35s ease;
 }
 
+/* Light mode scrolled liquid glass */
 .navbar.scrolled {
   top: 16px;
   width: min(
@@ -55,12 +56,35 @@
   border-radius: 999px;
   background: linear-gradient(
     135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.56) 55%,
+    rgba(241, 245, 249, 0.76) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 34px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+
+.navbar.scrolled:hover {
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 16px 42px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* Dark mode scrolled liquid glass */
+[data-theme="dark"] .navbar.scrolled {
+  background: linear-gradient(
+    135deg,
     rgba(13, 21, 30, 0.82) 0%,
     rgba(13, 21, 30, 0.62) 55%,
     rgba(22, 36, 52, 0.75) 100%
   );
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-color: rgba(255, 255, 255, 0.2);
   box-shadow:
     0 14px 38px rgba(0, 0, 0, 0.35),
@@ -68,7 +92,7 @@
     inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.navbar.scrolled:hover {
+[data-theme="dark"] .navbar.scrolled:hover {
   border-color: rgba(255, 255, 255, 0.36);
   background: linear-gradient(
     135deg,
@@ -110,6 +134,7 @@
   z-index: 1;
 }
 
+/* Light mode gliding liquid glass pill */
 .nav-glass-pill {
   position: absolute;
   top: 0;
@@ -120,21 +145,35 @@
 
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.08) 52%,
-    rgba(255, 255, 255, 0.18) 100%
+    rgba(13, 21, 30, 0.09) 0%,
+    rgba(13, 21, 30, 0.04) 55%,
+    rgba(34, 150, 214, 0.11) 100%
   );
-  backdrop-filter: blur(18px) saturate(190%);
-  -webkit-backdrop-filter: blur(18px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(13, 21, 30, 0.12);
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.22),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+    0 6px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(13, 21, 30, 0.05);
 
   opacity: 0;
   will-change: transform, width, height, opacity;
   transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .nav-glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .nav-glass-pill.is-gliding {
@@ -155,7 +194,7 @@
 
   text-decoration: none;
 
-  color: #2E3D94;
+  color: #1e293b;
 
   font-weight: 600;
   font-size: 18px;
@@ -168,8 +207,9 @@
     text-shadow 0.3s ease;
 }
 
-.nav-links a:hover {
-  color: #2E3D94;
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0D151E;
 }
 
 .nav-links a.active {
@@ -187,37 +227,110 @@
 
   height: 3.5px;
 
-  background: #2E3D94;
+  background: #2296d6;
 
   border-radius: 999px;
 }
 
-.navbar.scrolled .nav-links a {
+[data-theme="dark"] .nav-links a {
   color: rgba(255, 255, 255, 0.88);
 }
 
-.navbar.scrolled .nav-links a:hover,
-.navbar.scrolled .nav-links a.active {
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] .nav-links a.active {
   color: #ffffff;
   text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
 }
 
-.navbar.scrolled .nav-links a.active::after {
+[data-theme="dark"] .navbar.scrolled .nav-links a.active::after {
   background: #38bdf8;
 }
 
-.navbar button {
+/* Right actions container */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme toggle button (liquid glass circle) */
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  background: linear-gradient(
+    135deg,
+    rgba(13, 21, 30, 0.08) 0%,
+    rgba(13, 21, 30, 0.03) 100%
+  );
+  border: 1px solid rgba(13, 21, 30, 0.14);
+  color: #0D151E;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover {
+  background: rgba(34, 150, 214, 0.14);
+  border-color: rgba(34, 150, 214, 0.45);
+  color: #0284c7;
+  transform: translateY(-1px) rotate(12deg);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fde047;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.52);
+  color: #fef08a;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* CTA button */
+.nav-cta-btn {
   padding: 10px 22px;
 
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
 
-  background: #2E3D94;
-  color: white;
+  background: linear-gradient(135deg, #2296d6 0%, #1a83be 100%);
+  color: #ffffff;
 
   font-weight: 600;
+  font-size: 14.5px;
 
   cursor: pointer;
+
+  box-shadow:
+    0 6px 18px rgba(34, 150, 214, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
 
   transition:
     background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -226,39 +339,16 @@
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.navbar.scrolled button {
-  border-radius: 999px;
-  background: linear-gradient(
-    135deg,
-    rgba(35, 150, 216, 0.92) 0%,
-    rgba(26, 131, 190, 0.82) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  box-shadow:
-    0 6px 18px rgba(35, 150, 216, 0.32),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
-}
-
-.navbar.scrolled button:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.95) 0%,
-    rgba(34, 150, 214, 0.88) 100%
-  );
+.nav-cta-btn:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #2296d6 100%);
   border-color: rgba(255, 255, 255, 0.48);
-  box-shadow:
-    0 12px 28px rgba(35, 150, 216, 0.45),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
-}
-
-.navbar button:hover {
   transform: translateY(-1px);
   box-shadow:
-    0 10px 24px rgba(46, 61, 148, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    0 12px 26px rgba(34, 150, 214, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6);
 }
 
+/* Transparent top navbar state */
 .navbar.transparent {
   background: transparent;
   backdrop-filter: none;
@@ -267,21 +357,28 @@
   box-shadow: none;
 }
 
-.navbar.transparent .nav-links a {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.navbar.transparent .nav-links a:hover,
-.navbar.transparent .nav-links a.active {
+.navbar.transparent .nav-cta-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 21, 30, 0.9) 0%,
+    rgba(30, 41, 59, 0.92) 100%
+  );
   color: #ffffff;
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(13, 21, 30, 0.18);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
 }
 
-.navbar.transparent .nav-links a.active::after {
-  background: white;
+.navbar.transparent .nav-cta-btn:hover {
+  background: linear-gradient(135deg, #2296d6 0%, #1a83be 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(34, 150, 214, 0.32);
 }
 
-.navbar.transparent button {
+[data-theme="dark"] .navbar.transparent .nav-links a.active::after {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .navbar.transparent .nav-cta-btn {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.16) 0%,
@@ -289,13 +386,12 @@
   );
   backdrop-filter: blur(14px) saturate(180%);
   -webkit-backdrop-filter: blur(14px) saturate(180%);
-  color: white;
+  color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.36);
-  border-radius: 999px;
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
 }
 
-.navbar.transparent button:hover {
+[data-theme="dark"] .navbar.transparent .nav-cta-btn:hover {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.28) 0%,

@@ -3,6 +3,9 @@ import "../css/NavbarResponsive.css";
 import logo from "../assets/bali_sunaran_logo_transparent.webp";
 import { NavLink, Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+
+const THEME_STORAGE_KEY = "bali-sunaran-theme";
 
 const NAV_ITEMS = [
   { to: "/beranda", label: "Beranda" },
@@ -11,9 +14,21 @@ const NAV_ITEMS = [
   { to: "/tentangkami", label: "Tentang Kami" },
 ];
 
+function getInitialTheme() {
+  if (typeof document !== "undefined" && document.documentElement.dataset.theme) {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
 function Navbar({ transparent = true }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(getInitialTheme);
   const navLinksRef = useRef(null);
   const [hoverPill, setHoverPill] = useState({
     left: 0,
@@ -25,6 +40,19 @@ function Navbar({ transparent = true }) {
   });
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   const moveHoverPill = (targetEl) => {
     const listEl = navLinksRef.current;
@@ -65,21 +93,19 @@ function Navbar({ transparent = true }) {
     .filter(Boolean)
     .join(" ");
 
+  const isDark = theme === "dark";
+
   return (
     <nav className={navClassName}>
-      <img className="logo" src={logo} alt="Logo Bali Sunaran" width={320} height={213} decoding="async" fetchPriority="high" />
-
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <img
+        className="logo"
+        src={logo}
+        alt="Logo Bali Sunaran"
+        width={320}
+        height={213}
+        decoding="async"
+        fetchPriority="high"
+      />
 
       <ul
         ref={navLinksRef}
@@ -115,13 +141,41 @@ function Navbar({ transparent = true }) {
         ))}
 
         <li className="mobile-contact">
-          <NavLink to="/hubungikami" onClick={closeMenu}>Hubungi Kami</NavLink>
+          <NavLink to="/hubungikami" onClick={closeMenu}>
+            Hubungi Kami
+          </NavLink>
         </li>
       </ul>
 
-      <Link to="/hubungikami" onClick={closeMenu}>
-        <button>Hubungi Kami</button>
-      </Link>
+      <div className="navbar-actions">
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={isDark ? "Aktifkan light mode" : "Aktifkan dark mode"}
+          title={isDark ? "Light Mode" : "Dark Mode"}
+        >
+          {isDark ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
+
+        <Link to="/hubungikami" className="nav-cta-link" onClick={closeMenu}>
+          <button type="button" className="nav-cta-btn">
+            Hubungi Kami
+          </button>
+        </Link>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
   );
 }

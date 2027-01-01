@@ -9,14 +9,14 @@
 .layanan-page-header h2 {
   font-size: 24px;
   margin-bottom: 10px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .layanan-page-header h1 {
   font-size: 55px;
   font-weight: 800;
   margin-bottom: 20px;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .nama-layanan {
@@ -54,14 +54,14 @@
 .teks h2 {
   font-size: 42px;
   margin-bottom: 25px;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .teks p {
   font-size: 18px;
   line-height: 1.8;
   margin-bottom: 20px;
-  color: rgba(226, 232, 240, 0.84);
+  color: var(--text-secondary);
 }
 
 .layanan-footer {
@@ -108,13 +108,13 @@
   display: block;
   font-size: 15px;
   margin-bottom: 4px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .harga h3 {
   font-size: 62px;
   font-weight: 800;
-  color: #ff5c5c;
+  color: var(--price-color);
   margin: 0;
   line-height: 1;
 }
@@ -122,6 +122,6 @@
 .harga small {
   display: block;
   margin-top: 6px;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 12px;
 }

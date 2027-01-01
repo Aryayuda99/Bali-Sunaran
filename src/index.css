@@ -1,10 +1,73 @@
-:root {
+:root,
+[data-theme="light"] {
   --page-gutter: clamp(16px, 3vw, 44px);
   --page-max-width: 1760px;
+
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EFF4FA;
+  --bg-footer-bottom: #EDF2F7;
+
+  --text-primary: #0D151E;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --border-subtle: rgba(13, 21, 30, 0.1);
+  --border-strong: rgba(13, 21, 30, 0.2);
+
+  --accent: #2296d6;
+  --accent-hover: #1a83be;
+  --accent-text: #0284c7;
+  --accent-soft: rgba(34, 150, 214, 0.12);
+
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 20px 44px rgba(15, 23, 42, 0.14);
+
+  --why-card-bg: #FFFFFF;
+  --why-card-border: rgba(13, 21, 30, 0.09);
+  --why-card-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --why-card-active-shadow: 0 24px 50px rgba(15, 23, 42, 0.16);
+
+  --step-number-color: rgba(13, 21, 30, 0.12);
+  --scrollbar-track: rgba(13, 21, 30, 0.08);
+  --price-color: #e11d48;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0D151E;
+  --bg-surface: #141F2B;
+  --bg-surface-alt: rgba(255, 255, 255, 0.06);
+  --bg-footer-bottom: #091017;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(226, 232, 240, 0.84);
+  --text-muted: #94A3B8;
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --accent: #2296d6;
+  --accent-hover: #1a83be;
+  --accent-text: #38bdf8;
+  --accent-soft: rgba(34, 150, 214, 0.16);
+
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 22px 46px rgba(0, 0, 0, 0.42);
+
+  --why-card-bg: #FFFFFF;
+  --why-card-border: transparent;
+  --why-card-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  --why-card-active-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+
+  --step-number-color: rgba(255, 255, 255, 0.14);
+  --scrollbar-track: rgba(255, 255, 255, 0.08);
+  --price-color: #ff5c5c;
 }
 
 @media (max-width: 768px) {
-  :root {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
     --page-gutter: 14px;
   }
 }
@@ -23,9 +86,12 @@
 html,
 body {
   font-family: Arial, sans-serif;
-  background-color: #0D151E;
-  color: #ffffff;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   overflow-x: hidden;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 
 .container {

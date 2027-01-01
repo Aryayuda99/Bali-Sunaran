@@ -1,7 +1,8 @@
 .hero {
   width: 100%;
-  background: #0D151E;
+  background: var(--bg-page);
   padding: 104px 0 36px;
+  transition: background-color 0.35s ease;
 }
 
 .hero-card {
