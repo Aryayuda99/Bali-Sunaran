@@ -5,9 +5,11 @@
 }
 
 .area-container {
-  width: 92%;
-  max-width: 1240px;
+  width: 100%;
+  max-width: var(--page-max-width);
   margin: 0 auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
 }
 
 .area-layout {
@@ -29,14 +31,14 @@
 .area-header h2 {
   font-size: 22px;
   font-weight: 500;
-  color: #444;
+  color: #94a3b8;
   margin-bottom: 8px;
 }
 
 .area-header h1 {
   font-size: 52px;
   font-weight: 800;
-  color: #2E3E97;
+  color: #ffffff;
   line-height: 1.1;
   margin-bottom: 18px;
 }
@@ -44,7 +46,7 @@
 .area-deskripsi {
   font-size: 16px;
   line-height: 1.75;
-  color: #555;
+  color: rgba(226, 232, 240, 0.82);
   margin-bottom: 26px;
 }
 
@@ -57,7 +59,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #64748b;
+  color: #94a3b8;
   margin-bottom: 12px;
 }
 
@@ -72,9 +74,9 @@
   flex: 1 1 auto;
   padding: 8px 10px;
   border-radius: 999px;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  color: #1e293b;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: #141F2B;
+  color: #e2e8f0;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -84,16 +86,16 @@
 }
 
 .area-pill:hover {
-  border-color: #2E3D94;
-  color: #2E3D94;
-  background: #eef4ff;
+  border-color: #2296d6;
+  color: #ffffff;
+  background: rgba(34, 150, 214, 0.18);
 }
 
 .area-pill.is-active {
-  background: #2E3D94;
-  border-color: #2E3D94;
+  background: #2296d6;
+  border-color: #2296d6;
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(46, 61, 148, 0.3);
+  box-shadow: 0 6px 16px rgba(34, 150, 214, 0.34);
 }
 
 /* =========================
@@ -101,11 +103,11 @@
 ========================= */
 
 .area-detail-card {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
+  background: #141F2B;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
 }
 
 .area-detail-header {
@@ -125,8 +127,8 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: #eef2ff;
-  color: #2E3D94;
+  background: rgba(34, 150, 214, 0.16);
+  color: #38bdf8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,22 +140,22 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #64748b;
+  color: #94a3b8;
   margin-bottom: 3px;
 }
 
 .area-detail-header h3 {
   font-size: 22px;
   font-weight: 800;
-  color: #1e293b;
+  color: #ffffff;
   margin: 0;
 }
 
 .area-count-badge {
   font-size: 12px;
   font-weight: 700;
-  color: #2E3D94;
-  background: #eef2ff;
+  color: #38bdf8;
+  background: rgba(34, 150, 214, 0.16);
   padding: 6px 12px;
   border-radius: 999px;
   white-space: nowrap;
@@ -161,7 +163,7 @@
 
 .area-detail-divider {
   height: 1px;
-  background: #e2e8f0;
+  background: rgba(255, 255, 255, 0.1);
   margin: 18px 0;
 }
 
@@ -187,18 +189,18 @@
   gap: 9px;
   font-size: 15px;
   font-weight: 500;
-  color: #334155;
+  color: #e2e8f0;
 }
 
 .district-icon {
-  color: #2E3D94;
+  color: #38bdf8;
   flex-shrink: 0;
 }
 
 .area-detail-footer {
   margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -208,7 +210,7 @@
 
 .area-not-found {
   font-size: 13px;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .area-cta-link {
@@ -217,13 +219,13 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: #2E3D94;
+  color: #38bdf8;
   text-decoration: none;
   transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .area-cta-link:hover {
-  color: #4a86e8;
+  color: #7dd3fc;
   gap: 9px;
 }
 

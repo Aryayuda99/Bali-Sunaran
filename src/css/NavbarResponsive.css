@@ -1,11 +1,11 @@
 @media (max-width: 768px) {
   .navbar {
-    padding: 10px 16px;
+    padding: 10px var(--page-gutter);
   }
 
   .navbar.scrolled {
     top: 10px;
-    width: calc(100% - 24px);
+    width: calc(100% - var(--page-gutter) * 2);
     padding: 8px 16px;
     border-radius: 999px;
   }
@@ -135,8 +135,26 @@
     border: 1px solid rgba(255, 255, 255, 0.8);
   }
 
+  .navbar.transparent .nav-links {
+    background: linear-gradient(
+      135deg,
+      rgba(13, 21, 30, 0.94) 0%,
+      rgba(20, 32, 46, 0.88) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+      0 16px 38px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
   .navbar.transparent .nav-links a {
-    color: #2E3D94;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .navbar.transparent .nav-links a:hover,
+  .navbar.transparent .nav-links a.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
   }
 
   .navbar > a {
@@ -151,12 +169,12 @@
   }
 
   .navbar {
-    padding: 12px 28px;
+    padding: 12px var(--page-gutter);
   }
 
   .navbar.scrolled {
     top: 12px;
-    width: calc(100% - 32px);
+    width: calc(100% - var(--page-gutter) * 2);
     padding: 10px 22px;
   }
 

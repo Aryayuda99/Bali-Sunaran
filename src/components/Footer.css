@@ -1,5 +1,7 @@
 footer {
   margin-top: 100px;
+  background: #0D151E;
+  color: #ffffff;
 }
 
 .footer-cta {
@@ -17,13 +19,14 @@ footer {
 
 .footer-cta p {
   font-size: 16px;
-  color: #2f6fd8;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .footer-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 50px 20px;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 50px var(--page-gutter);
 
   display: flex;
   justify-content: space-between;
@@ -41,7 +44,7 @@ footer {
 }
 
 .footer-about p {
-  color: #555;
+  color: #cbd5e1;
   line-height: 1.8;
   max-width: 400px;
 }
@@ -55,6 +58,7 @@ footer {
   font-size: 28px;
   margin-top: 35px;
   margin-bottom: 30px;
+  color: #ffffff;
 }
 
 .footer-menu ul {
@@ -68,12 +72,12 @@ footer {
 
 .footer-menu a {
   text-decoration: none;
-  color: #333;
+  color: #cbd5e1;
   transition: 0.3s;
 }
 
 .footer-menu a:hover {
-  color: #4a86e8;
+  color: #38bdf8;
 }
 
 .footer-kontak {
@@ -89,7 +93,7 @@ footer {
 
 .kontak-icon {
   font-size: 24px;
-  color: #4a86e8;
+  color: #38bdf8;
   margin-top: 5px;
   flex-shrink: 0;
 }
@@ -97,21 +101,23 @@ footer {
 .kontak-item h4 {
   margin: 0 0 6px;
   font-size: 18px;
+  color: #ffffff;
 }
 
 .kontak-item p {
   margin: 0;
-  color: #555;
+  color: #cbd5e1;
   line-height: 1.7;
 }
 
 .footer-bottom {
-  background: #f3f3f3;
+  background: #091017;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   text-align: center;
   padding: 20px;
 }
 
 .footer-bottom p {
   margin: 5px 0;
-  color: #444;
+  color: #94a3b8;
 }

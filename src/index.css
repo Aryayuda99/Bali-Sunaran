@@ -1,3 +1,14 @@
+:root {
+  --page-gutter: clamp(16px, 3vw, 44px);
+  --page-max-width: 1760px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 14px;
+  }
+}
+
 #root {
   width: 100%;
   min-height: 100vh;
@@ -9,20 +20,18 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   font-family: Arial, sans-serif;
+  background-color: #0D151E;
+  color: #ffffff;
+  overflow-x: hidden;
 }
 
 .container {
-  max-width: 1280px;
+  width: 100%;
+  max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 0 32px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  overflow-x: hidden;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
 }

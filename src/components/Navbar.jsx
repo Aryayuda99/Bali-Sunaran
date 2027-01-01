@@ -4,7 +4,7 @@ import logo from "../assets/bali_sunaran_logo_transparent.webp";
 import { NavLink, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
-function Navbar({ transparent = false }) {
+function Navbar({ transparent = true }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
