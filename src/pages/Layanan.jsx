@@ -16,7 +16,7 @@ function Layanan() {
     <>
     <Navbar />
 
-      <section className="layanan">
+      <section className="layanan layanan-page-header">
         <h2>Layanan Kami</h2>
         <h1>Bali Sunaran</h1>
       </section>

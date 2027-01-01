@@ -16,7 +16,7 @@
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: 38px 20px;
+    padding: 38px var(--page-gutter);
     text-align: center;
   }
 
@@ -62,7 +62,7 @@
 
   .footer-main {
     gap: 35px;
-    padding: 45px 30px;
+    padding: 45px var(--page-gutter);
   }
 
   .footer-about img {

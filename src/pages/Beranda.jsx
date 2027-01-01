@@ -33,24 +33,32 @@ const WHY_US_ITEMS = [
     title: "Berpengalaman",
     description:
       "Berpengalaman lebih dari 10 tahun menangani kebutuhan kuras limbah untuk rumah, villa, hotel, restoran, hingga tempat usaha di Bali.",
+    image: "/peralatan memadai2.webp",
+    alt: "Teknisi Bali Sunaran berpengalaman menangani kuras septic tank",
   },
   {
     number: "02.",
     title: "Peralatan Memadai",
     description:
       "Menggunakan truk sedot limbah dan alat kerja yang memadai. Proses kuras limbah lebih cepat dan hasilnya bersih.",
+    image: "/peralatan memadai.webp",
+    alt: "Armada truk sedot limbah dan selang hisap modern Bali Sunaran",
   },
   {
     number: "03.",
     title: "Respon Cepat",
     description:
       "Tim siaga 24 jam penuh dengan respon cepat ke berbagai wilayah di Bali agar masalah sanitasi segera teratasi.",
+    image: "/respon cepat.webp",
+    alt: "Armada Bali Sunaran siap meluncur cepat 24 jam di Bali",
   },
   {
     number: "04.",
     title: "Harga Jelas Sebelum Kerja",
     description:
       "Estimasi biaya disampaikan transparan sejak awal sebelum pengerjaan dimulai, tanpa biaya tersembunyi.",
+    image: "/harga jelas sebelum kerja.webp",
+    alt: "Transparansi estimasi biaya jasa kuras limbah sebelum pengerjaan",
   },
 ];
 
@@ -65,7 +73,7 @@ function Beranda() {
   const statsRef = useRef(null);
   const [hasAnimatedStats, setHasAnimatedStats] = useState(false);
   const [statCounts, setStatCounts] = useState(() => STATS_DATA.map(() => 0));
-  const [activeWhyIndex, setActiveWhyIndex] = useState(1);
+  const [activeWhyIndex, setActiveWhyIndex] = useState(null);
 
   useEffect(() => {
     const section = statsRef.current;
@@ -198,7 +206,15 @@ function Beranda() {
             </div>
           </div>
 
-          <div className="why-showcase">
+          <div
+            className="why-showcase"
+            onMouseLeave={() => setActiveWhyIndex(null)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                setActiveWhyIndex(null);
+              }
+            }}
+          >
             {WHY_US_ITEMS.map((item, index) => {
               const isActive = index === activeWhyIndex;
 
@@ -207,7 +223,15 @@ function Beranda() {
                   key={item.number}
                   className={`why-card${isActive ? " active" : ""}`}
                   onMouseEnter={() => setActiveWhyIndex(index)}
-                  onClick={() => setActiveWhyIndex(index)}
+                  onClick={() => {
+                    if (!window.matchMedia("(hover: hover)").matches) {
+                      setActiveWhyIndex((prev) =>
+                        prev === index ? null : index
+                      );
+                    } else {
+                      setActiveWhyIndex(index);
+                    }
+                  }}
                   onFocus={() => setActiveWhyIndex(index)}
                   role="button"
                   tabIndex={0}
@@ -215,7 +239,9 @@ function Beranda() {
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setActiveWhyIndex(index);
+                      setActiveWhyIndex((prev) =>
+                        prev === index ? null : index
+                      );
                     }
                   }}
                 >
@@ -225,7 +251,11 @@ function Beranda() {
 
                   <div className="why-card-media-wrap" aria-hidden={!isActive}>
                     <div className="why-card-placeholder">
-                      {/* Slot gambar siap pakai: ganti dengan <img src={...} alt={item.title} /> */}
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        decoding="async"
+                      />
                     </div>
                   </div>
 
