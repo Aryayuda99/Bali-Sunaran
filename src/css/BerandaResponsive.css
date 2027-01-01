@@ -65,8 +65,13 @@
   }
 
   .why-card.active .why-card-media-wrap {
-    max-height: 320px;
+    max-height: 540px;
     margin-bottom: 16px;
+  }
+
+  .why-card-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
   }
 
   .why-card.active .why-card-title {
@@ -170,7 +175,12 @@
   }
 
   .why-card.active .why-card-media-wrap {
-    max-height: 300px;
+    max-height: 400px;
+  }
+
+  .why-card-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
   }
 
   .tentang-content {
