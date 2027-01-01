@@ -108,6 +108,10 @@
     display: flex;
   }
 
+  .navbar .nav-glass-pill {
+    display: none;
+  }
+
   .navbar .nav-links li {
     width: 100%;
   }
