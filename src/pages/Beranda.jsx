@@ -7,8 +7,6 @@ import "../css/LandingPageResponsive.css";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
-import truk from "../assets/truk new.webp";
-
 import gambar1 from "../assets/kuras-limbah-card.webp";
 import gambar2 from "../assets/kuras-septic-tank-card.webp";
 import gambar3 from "../assets/atasi-saluran-mampet-card.webp";
@@ -21,22 +19,45 @@ import foto3 from "../assets/testimoni3.webp";
 import foto4 from "../assets/testimoni4.webp";
 
 import om from "../assets/om kd su new.webp";
-import berpengalaman from "../assets/om kd su berpengalaman.webp";
-import peralatan from "../assets/om kd su peralatan.webp";
-import respon from "../assets/om kd su respon.webp";
-import harga from "../assets/om kd su harga.webp";
 
 const STATS_DATA = [
-  { target: 999, digits: 3, suffix: "+", label: "Pelanggan Dilayani" },
-  { target: 10, digits: 2, suffix: "+", label: "Tahun Pengalaman" },
-  { target: 30, digits: 2, suffix: "+", label: "Area Layanan di Bali" },
-  { target: 24, digits: 2, suffix: "", label: "Jam Layanan" },
+  { target: 999, suffix: "+", label: "KLIEN PUAS" },
+  { target: 30, suffix: "+", label: "AREA LAYANAN" },
+  { target: 10, suffix: "+", label: "TAHUN PENGALAMAN" },
+  { target: 24, suffix: "", label: "JAM LAYANAN" },
 ];
 
-const STATS_DURATION_MS = 2000;
+const WHY_US_ITEMS = [
+  {
+    number: "01.",
+    title: "Berpengalaman",
+    description:
+      "Berpengalaman lebih dari 10 tahun menangani kebutuhan kuras limbah untuk rumah, villa, hotel, restoran, hingga tempat usaha di Bali.",
+  },
+  {
+    number: "02.",
+    title: "Peralatan Memadai",
+    description:
+      "Menggunakan truk sedot limbah dan alat kerja yang memadai. Proses kuras limbah lebih cepat dan hasilnya bersih.",
+  },
+  {
+    number: "03.",
+    title: "Respon Cepat",
+    description:
+      "Tim siaga 24 jam penuh dengan respon cepat ke berbagai wilayah di Bali agar masalah sanitasi segera teratasi.",
+  },
+  {
+    number: "04.",
+    title: "Harga Jelas Sebelum Kerja",
+    description:
+      "Estimasi biaya disampaikan transparan sejak awal sebelum pengerjaan dimulai, tanpa biaya tersembunyi.",
+  },
+];
 
-function easeOutQuart(t) {
-  return 1 - Math.pow(1 - t, 4);
+const STATS_DURATION_MS = 3600;
+
+function easeOutExpo(t) {
+  return t >= 1 ? 1 : 1 - Math.pow(2, -9 * t);
 }
 
 
@@ -44,6 +65,7 @@ function Beranda() {
   const statsRef = useRef(null);
   const [hasAnimatedStats, setHasAnimatedStats] = useState(false);
   const [statCounts, setStatCounts] = useState(() => STATS_DATA.map(() => 0));
+  const [activeWhyIndex, setActiveWhyIndex] = useState(1);
 
   useEffect(() => {
     const section = statsRef.current;
@@ -85,10 +107,12 @@ function Beranda() {
 
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / STATS_DURATION_MS, 1);
-      const eased = easeOutQuart(progress);
+      const eased = easeOutExpo(progress);
 
       setStatCounts(
-        STATS_DATA.map((item) => Math.round(item.target * eased))
+        STATS_DATA.map((item) =>
+          progress >= 1 ? item.target : Math.floor(item.target * eased)
+        )
       );
 
       if (progress < 1) {
@@ -110,157 +134,110 @@ function Beranda() {
   };
 
   return (
-    <>
-      <Navbar/>
+    <div className="beranda-page">
+      <Navbar transparent />
 
       <section className="hero">
-        <div className="hero-kiri">
-          <h1>BALI SUNARAN.</h1>
-
-          <p>Setiap saluran yang lancar adalah bagian dari kenyamanan 
-          sehari-hari. Kami hadir untuk memberikan 
-          solusi yang cepat dan tepat.
-          </p>
-
-          <div className="btn">
-            <button className="btn-eksplorasi" onClick={scrollKeWhyUs}>
-              Eksplorasi
-            </button>
-
-            <Link to="/hubungikami">
-            <button className="btn-hubungi">
-              Hubungi Kami
-            </button>
-            </Link>
-            </div>
-        </div>
-
-        <div className="hero-kanan">
-        <img
-          src={truk}
-          alt="Armada truk Bali Sunaran"
-          width={485}
-          height={440}
-          decoding="async"
-          fetchPriority="high"
-        />
-        </div>
-
-
-        
-      </section>
-
-{/* =========================
-   Stats informasi
-========================= */}
-
-      <section className="stats" id="why-us" ref={statsRef}>
         <div className="container">
-          {STATS_DATA.map((stat, index) => (
-            <div className="kartu-informasi" key={stat.label}>
-              <h2>
-                {String(statCounts[index]).padStart(stat.digits, "0")}
-                {stat.suffix}
-              </h2>
-              <p>{stat.label}</p>
+          <div className="hero-card">
+            <div className="hero-kiri">
+              <span className="hero-eyebrow">
+                JASA SEDOT WC &amp; KURAS LIMBAH DI BALI
+              </span>
+              <h1>
+                BALI
+                <br />
+                SUNARAN
+              </h1>
+
+              <p>
+                Setiap saluran yang lancar adalah bagian dari kenyamanan setiap
+                hari. Kami hadir untuk memberikan solusi yang cepat dan tepat.
+              </p>
+
+              <div className="btn">
+                <button className="btn-eksplorasi" onClick={scrollKeWhyUs}>
+                  Eksplorasi
+                </button>
+
+                <Link to="/hubungikami">
+                  <button className="btn-hubungi">Hubungi Kami</button>
+                </Link>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
 {/* ===============================================================================
-                              Mengapa Harus Bali Sunaran
+                              Mengapa Harus Kami & Statistik
 ================================================================================== */}
 
-      <section className="why-us">
+      <section className="why-us" id="why-us" ref={statsRef}>
         <div className="container">
-          <h1>Mengapa Harus Bali Sunaran?</h1>
-
-          <p>
-            Kami berkomitmen memberikan pelayanan terbaik dengan kerja cepat,
-            hasil bersih, dan harga jelas.
-          </p>
-
-          <p>
-            Tim kami siap membantu kebutuhan kuras limbah Anda di seluruh Bali.
-          </p>
-
-          <div className="why-grid">
-            <div className="why-card">
-              <img
-                src={berpengalaman}
-                alt="berpengalaman"
-                className="why-icon"
-                width={240}
-                height={360}
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h3>Berpengalaman</h3>
-
+          <div className="why-header">
+            <div className="why-intro">
+              <h1>MENGAPA HARUS KAMI?</h1>
               <p>
-                Tim kami telah berpengalaman menangani berbagai jenis pekerjaan
-                kuras limbah secara aman dan profesional.
+                Lingkungan yang bersih adalah kunci kenyamanan hunian dan
+                kelancaran usaha. Bersama kami, urusan kuras limbah di berbagai
+                area Bali kini jauh lebih praktis, higienis, dan tanpa repot.
               </p>
             </div>
 
-            <div className="why-card">
-              <img
-                src={peralatan}
-                alt="peralatan"
-                className="why-icon"
-                width={240}
-                height={360}
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h3>Peralatan Memadai</h3>
-
-              <p>
-                Menggunakan armada dan peralatan modern sehingga proses
-                pekerjaan menjadi lebih cepat dan bersih.
-              </p>
+            <div className="why-stats-grid">
+              {STATS_DATA.map((stat, index) => (
+                <div className="why-stat-item" key={stat.label}>
+                  <h2>
+                    {statCounts[index]}
+                    {stat.suffix}
+                  </h2>
+                  <p>{stat.label}</p>
+                </div>
+              ))}
             </div>
+          </div>
 
-            <div className="why-card">
-              <img
-                src={respon}
-                alt="respon"
-                className="why-icon"
-                width={240}
-                height={360}
-                loading="lazy"
-                decoding="async"
-              />
+          <div className="why-showcase">
+            {WHY_US_ITEMS.map((item, index) => {
+              const isActive = index === activeWhyIndex;
 
-              <h3>Respon Cepat</h3>
+              return (
+                <div
+                  key={item.number}
+                  className={`why-card${isActive ? " active" : ""}`}
+                  onMouseEnter={() => setActiveWhyIndex(index)}
+                  onClick={() => setActiveWhyIndex(index)}
+                  onFocus={() => setActiveWhyIndex(index)}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isActive}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveWhyIndex(index);
+                    }
+                  }}
+                >
+                  <span className="why-card-number" aria-hidden="true">
+                    {item.number}
+                  </span>
 
-              <p>
-                Tim siap merespon panggilan dengan cepat dan datang ke lokasi
-                sesuai kebutuhan pelanggan.
-              </p>
-            </div>
+                  <div className="why-card-media-wrap" aria-hidden={!isActive}>
+                    <div className="why-card-placeholder">
+                      {/* Slot gambar siap pakai: ganti dengan <img src={...} alt={item.title} /> */}
+                    </div>
+                  </div>
 
-            <div className="why-card">
-              <img
-                src={harga}
-                alt="harga"
-                className="why-icon"
-                width={240}
-                height={360}
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h3>Harga Jelas</h3>
-
-              <p>
-                Harga diinformasikan sebelum pekerjaan dimulai sehingga tidak
-                ada biaya tersembunyi.
-              </p>
-            </div>
+                  <div className="why-card-body">
+                    <h3 className="why-card-title">{item.title}</h3>
+                    <div className="why-card-desc-wrap" aria-hidden={!isActive}>
+                      <p className="why-card-desc">{item.description}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -433,7 +410,7 @@ function Beranda() {
 </section>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

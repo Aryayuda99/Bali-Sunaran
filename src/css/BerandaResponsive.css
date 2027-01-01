@@ -1,50 +1,87 @@
 @media (max-width: 768px) {
+  .beranda-page .container,
   .container {
     width: 100%;
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
-  .stats {
-    padding-top: 55px;
-    padding-bottom: 45px;
+  .why-us {
+    padding: 56px 0 64px;
   }
 
-  .stats .container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px 24px;
+  .why-header {
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 36px;
   }
 
-  .kartu-informasi h2 {
-    font-size: 36px;
-    margin-bottom: 6px;
+  .why-intro h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
   }
 
-  .kartu-informasi p {
-    font-size: 14.5px;
+  .why-stats-grid {
+    width: 100%;
+    gap: 22px 20px;
   }
 
-  .why-us,
+  .why-stat-item h2 {
+    font-size: 34px;
+  }
+
+  .why-showcase {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    min-height: auto;
+  }
+
+  .why-card,
+  .why-card.active {
+    width: 100%;
+    flex: none;
+    height: auto;
+    transform: none;
+  }
+
+  .why-card {
+    min-height: 112px;
+    padding: 20px 20px 20px;
+  }
+
+  .why-card.active {
+    padding: 16px 18px 22px;
+  }
+
+  .why-card-number {
+    top: 16px;
+    left: 18px;
+    font-size: 38px;
+  }
+
+  .why-card:not(.active) .why-card-body {
+    padding-top: 46px;
+  }
+
+  .why-card.active .why-card-media-wrap {
+    max-height: 320px;
+    margin-bottom: 16px;
+  }
+
+  .why-card.active .why-card-title {
+    font-size: 20px;
+  }
+
   .layanan {
     padding-bottom: 55px;
   }
 
-  .why-us h1,
   .layanan h1,
   .testimoni h1,
   .tentang-kami h1 {
     font-size: 34px;
     line-height: 1.2;
-  }
-
-  .why-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .why-card {
-    text-align: center;
   }
 
   .layanan {
@@ -80,7 +117,7 @@
     padding: 28px 20px;
   }
 
-.tentang-kami {
+  .tentang-kami {
     padding-top: 30px !important;
     padding-bottom: 40px !important;
   }
@@ -105,14 +142,35 @@
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-  .stats .container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+  .why-header {
+    flex-direction: column;
+    gap: 32px;
   }
 
-  .why-grid {
+  .why-stats-grid {
+    width: 100%;
+  }
+
+  .why-showcase {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+    min-height: auto;
+  }
+
+  .why-card,
+  .why-card.active {
+    height: auto;
+    min-height: 240px;
+    transform: none;
+  }
+
+  .why-card:not(.active) .why-card-body {
+    padding-top: 72px;
+  }
+
+  .why-card.active .why-card-media-wrap {
+    max-height: 300px;
   }
 
   .tentang-content {
