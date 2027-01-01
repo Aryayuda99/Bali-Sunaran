@@ -53,7 +53,7 @@ const WORKFLOW_STEPS = [
     icon: MessageCircle,
     title: "Hubungi via WhatsApp",
     description:
-      "Ceritakan keluhan sanitasi Anda—mulai dari sedot septic tank, kuras limbah, hingga saluran mampet—beserta titik lokasi di Bali.",
+      "Ceritakan keluhan sanitasi Anda, mulai dari sedot septic tank, kuras limbah, hingga saluran mampet, beserta titik lokasi di Bali.",
   },
   {
     number: "02.",
