@@ -14,9 +14,9 @@
 
 .area-layout {
   display: grid;
-  grid-template-columns: minmax(510px, 550px) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(32px, 3.6vw, 56px);
+  align-items: stretch;
 }
 
 /* =========================
@@ -29,55 +29,55 @@
 }
 
 .area-header h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 500;
   color: #94a3b8;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .area-header h1 {
-  font-size: 52px;
+  font-size: clamp(46px, 4.2vw, 64px);
   font-weight: 800;
   color: #ffffff;
-  line-height: 1.1;
-  margin-bottom: 18px;
+  line-height: 1.08;
+  margin-bottom: 20px;
 }
 
 .area-deskripsi {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.75;
-  color: rgba(226, 232, 240, 0.82);
-  margin-bottom: 26px;
+  color: rgba(226, 232, 240, 0.84);
+  margin-bottom: 30px;
 }
 
 .area-selector {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .area-label {
   display: block;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #94a3b8;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .area-pills {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 
 .area-pill {
   flex: 1 1 auto;
-  padding: 8px 10px;
+  padding: 11px 16px;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, 0.16);
   background: #141F2B;
   color: #e2e8f0;
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.22s ease;
@@ -105,8 +105,8 @@
 .area-detail-card {
   background: #141F2B;
   border: 1.5px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 24px;
+  border-radius: 22px;
+  padding: 30px 32px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
 }
 
@@ -114,19 +114,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
 }
 
 .area-detail-identity {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .area-icon-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   background: rgba(34, 150, 214, 0.16);
   color: #38bdf8;
   display: flex;
@@ -137,26 +137,26 @@
 
 .area-detail-label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #94a3b8;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .area-detail-header h3 {
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 800;
   color: #ffffff;
   margin: 0;
 }
 
 .area-count-badge {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #38bdf8;
   background: rgba(34, 150, 214, 0.16);
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -164,7 +164,7 @@
 .area-detail-divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.1);
-  margin: 18px 0;
+  margin: 22px 0;
 }
 
 .area-district-list {
@@ -173,21 +173,21 @@
   margin: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  min-height: 136px;
+  gap: 14px;
+  min-height: 164px;
   align-content: start;
 }
 
 .area-district-list.is-two-col {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 16px;
+  column-gap: 20px;
 }
 
 .area-district-list li {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 15px;
+  gap: 11px;
+  font-size: 17px;
   font-weight: 500;
   color: #e2e8f0;
 }
@@ -198,8 +198,8 @@
 }
 
 .area-detail-footer {
-  margin-top: 22px;
-  padding-top: 16px;
+  margin-top: 26px;
+  padding-top: 18px;
   border-top: 1px dashed rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
@@ -209,7 +209,7 @@
 }
 
 .area-not-found {
-  font-size: 13px;
+  font-size: 14.5px;
   color: #94a3b8;
 }
 
@@ -217,7 +217,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #38bdf8;
   text-decoration: none;
@@ -236,10 +236,15 @@
 .area-map-panel {
   width: 100%;
   min-width: 0;
+  display: flex;
 }
 
 .bali-map-wrapper {
   position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: linear-gradient(180deg, #f8faff 0%, #f1f5ff 100%);
   border: 1.5px solid #e2e8f0;
   border-radius: 24px;
@@ -256,6 +261,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 750 / 472;
+  margin: auto 0;
 }
 
 .bali-map-image {
