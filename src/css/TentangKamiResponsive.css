@@ -1,60 +1,102 @@
-@media (max-width: 768px) {
-  .tentang-kami {
-    padding-top: 100px !important;
-    padding-bottom: 22px !important;
+@media (max-width: 1024px) {
+  .about-hero {
+    padding: 120px 0 56px;
   }
 
-.tentang-kami h1 {
-    margin-bottom: 10;
-    font-size: clamp(28px, 9vw, 36px);
-    line-height: 1.1;
-    white-space: nowrap;
+  .about-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-.tentang-kami h2 {
-    font-size: 18px;
-    margin-bottom: 8px;
+  .about-segments-grid,
+  .about-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .tentang-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 35px;
-  }
-
-  .tentang-foto {
-    width: 100%;
-  }
-
-  .tentang-foto img {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-  }
-
-  .tentang-teks {
-    width: 100%;
-  }
-
-  .tentang-teks p {
-    font-size: 16px;
-    line-height: 1.8;
-    text-align: left;
-    margin-bottom: 20px;
+  .about-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
-  .tentang-content {
-    gap: 40px;
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 102px 0 42px;
   }
 
-  .tentang-foto img {
-    width: 320px;
-    height: 430px;
+  .about-hero-content h1 {
+    font-size: 30px;
+    margin-bottom: 16px;
   }
 
-  .tentang-teks p {
-    font-size: 16px;
+  .about-hero-content p {
+    font-size: 15px;
+  }
+
+  .about-highlights {
+    gap: 10px;
+    margin: 22px 0 24px;
+  }
+
+  .about-highlight-item {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+
+  .about-hero-actions {
+    flex-direction: column;
+  }
+
+  .about-btn-primary,
+  .about-btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 22px;
+  }
+
+  .about-visual-badge {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    padding: 12px 16px;
+  }
+
+  .about-section {
+    padding: 44px 0;
+  }
+
+  .about-section-header {
+    margin-bottom: 28px;
+  }
+
+  .about-section-header h2,
+  .about-faq-intro h2 {
+    font-size: 26px;
+  }
+
+  .about-section-header p,
+  .about-faq-intro p {
+    font-size: 14.5px;
+  }
+
+  .about-segments-grid,
+  .about-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-segment-card,
+  .about-step-card {
+    padding: 22px 20px;
+  }
+
+  .about-faq-trigger {
+    padding: 18px 18px;
+    font-size: 15.5px;
+  }
+
+  .about-faq-answer p {
+    padding: 0 18px 18px;
+    font-size: 14px;
   }
 }

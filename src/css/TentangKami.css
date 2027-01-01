@@ -1,70 +1,446 @@
-.tentang-kami {
-  width: 100%;
-  margin: 0 auto;
-
-  padding-top: 130px;
-  padding-bottom: 100px;
-
-  text-align: center;
+.about-page {
+  background: #0D151E;
+  color: #ffffff;
+  min-height: 100vh;
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
 }
 
-.tentang-kami h2 {
-  font-size: 24px;
-  margin-bottom: 10px;
-  color: #94a3b8;
+.about-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 14px;
 }
 
-.tentang-kami h1 {
-  font-size: 55px;
+/* =========================
+   Profil Hero
+========================= */
+
+.about-hero {
+  padding: 136px 0 72px;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 4.5vw, 68px);
+  align-items: center;
+}
+
+.about-hero-content h1 {
+  margin: 0 0 22px;
+  font-size: clamp(34px, 3.8vw, 56px);
   font-weight: 800;
-  margin-bottom: 25px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: #ffffff;
 }
 
-.tentang-content {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 70px;
+.about-hero-content p {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(226, 232, 240, 0.84);
 }
 
-.tentang-foto {
-  text-align: center;
+.about-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 32px;
+}
+
+.about-highlight-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.about-highlight-item svg {
+  color: #38bdf8;
   flex-shrink: 0;
 }
 
-.tentang-foto img {
-  width: 400px;
-  height: 520px;
-
-  object-fit: cover;
-
-  border-radius: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 10px;
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.tentang-foto h3 {
-  margin-top: 15px;
-  font-size: 28px;
+.about-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: #2296d6;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
   font-weight: 700;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-btn-primary:hover {
+  background: #1a83be;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(34, 150, 214, 0.36);
+}
+
+.about-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.about-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
+}
+
+.about-visual-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141F2B;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38);
+}
+
+.about-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 96% center;
+  display: block;
+}
+
+.about-visual-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: rgba(13, 21, 30, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.about-visual-badge strong {
+  font-size: 16px;
+  font-weight: 800;
   color: #ffffff;
 }
 
-.tentang-foto span {
-  color: #94a3b8;
+.about-visual-badge span {
+  font-size: 13px;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+/* =========================
+   Shared Section Header
+========================= */
+
+.about-section {
+  padding: 64px 0;
+}
+
+.about-section-header {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.about-section-header h2 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.about-section-header p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+/* =========================
+   Segmen Klien
+========================= */
+
+.about-segments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-segment-card {
+  background: #141F2B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 28px 24px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-segment-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.about-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(34, 150, 214, 0.16);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.about-segment-card h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.about-segment-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+/* =========================
+   Alur Kerja
+========================= */
+
+.about-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-step-card {
+  background: #141F2B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.about-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.about-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.about-step-number {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.14);
+}
+
+.about-step-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(34, 150, 214, 0.16);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-step-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.about-step-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(203, 213, 225, 0.84);
+}
+
+/* =========================
+   FAQ Singkat
+========================= */
+
+.about-faq {
+  padding-bottom: 40px;
+}
+
+.about-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.about-faq-intro h2 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.about-faq-intro p {
+  margin: 0 0 28px;
   font-size: 16px;
+  line-height: 1.75;
+  color: rgba(226, 232, 240, 0.8);
 }
 
-.tentang-teks2 {
-  max-width: 650px;
-  margin-top: 60px;
-  text-align: left;
+.about-faq-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: rgba(34, 150, 214, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.tentang-teks2 p {
+.about-faq-cta:hover {
+  background: #2296d6;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.about-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-faq-item {
+  background: #141F2B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.about-faq-item.is-open {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.about-faq-trigger {
+  width: 100%;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
   font-size: 17px;
-  color: rgba(226, 232, 240, 0.84);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
 
-  margin-bottom: 30px;
+.about-faq-chevron {
+  color: #38bdf8;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-faq-item.is-open .about-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.about-faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-faq-item.is-open .about-faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.about-faq-answer {
+  overflow: hidden;
+}
+
+.about-faq-answer p {
+  margin: 0;
+  padding: 0 24px 22px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(203, 213, 225, 0.86);
 }
