@@ -31,14 +31,14 @@
 .area-header h2 {
   font-size: 24px;
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-bottom: 10px;
 }
 
 .area-header h1 {
   font-size: clamp(46px, 4.2vw, 64px);
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.08;
   margin-bottom: 20px;
 }
@@ -46,7 +46,7 @@
 .area-deskripsi {
   font-size: 18px;
   line-height: 1.75;
-  color: rgba(226, 232, 240, 0.84);
+  color: var(--text-secondary);
   margin-bottom: 30px;
 }
 
@@ -59,7 +59,7 @@
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-bottom: 14px;
 }
 
@@ -74,9 +74,9 @@
   flex: 1 1 auto;
   padding: 11px 16px;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  background: #141F2B;
-  color: #e2e8f0;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
@@ -86,14 +86,14 @@
 }
 
 .area-pill:hover {
-  border-color: #2296d6;
-  color: #ffffff;
-  background: rgba(34, 150, 214, 0.18);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 .area-pill.is-active {
-  background: #2296d6;
-  border-color: #2296d6;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(34, 150, 214, 0.34);
 }
@@ -103,11 +103,11 @@
 ========================= */
 
 .area-detail-card {
-  background: #141F2B;
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
   border-radius: 22px;
   padding: 30px 32px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-card);
 }
 
 .area-detail-header {
@@ -127,8 +127,8 @@
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: rgba(34, 150, 214, 0.16);
-  color: #38bdf8;
+  background: var(--accent-soft);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,22 +140,22 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 
 .area-detail-header h3 {
   font-size: 28px;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .area-count-badge {
   font-size: 13.5px;
   font-weight: 700;
-  color: #38bdf8;
-  background: rgba(34, 150, 214, 0.16);
+  color: var(--accent-text);
+  background: var(--accent-soft);
   padding: 7px 14px;
   border-radius: 999px;
   white-space: nowrap;
@@ -163,7 +163,7 @@
 
 .area-detail-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border-subtle);
   margin: 22px 0;
 }
 
@@ -189,18 +189,18 @@
   gap: 11px;
   font-size: 17px;
   font-weight: 500;
-  color: #e2e8f0;
+  color: var(--text-secondary);
 }
 
 .district-icon {
-  color: #38bdf8;
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
 .area-detail-footer {
   margin-top: 26px;
   padding-top: 18px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  border-top: 1px dashed var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -210,7 +210,7 @@
 
 .area-not-found {
   font-size: 14.5px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .area-cta-link {
@@ -219,13 +219,13 @@
   gap: 6px;
   font-size: 14.5px;
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--accent-text);
   text-decoration: none;
   transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .area-cta-link:hover {
-  color: #7dd3fc;
+  color: var(--accent);
   gap: 9px;
 }
 
