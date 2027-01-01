@@ -1,132 +1,245 @@
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: auto;
+.beranda-page {
+  --page-gutter: clamp(20px, 5.2vw, 76px);
+  --page-max-width: 1600px;
+  background: #0D151E;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.beranda-page .container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
 }
 
 /* =========================
-   Statistik
+   Mengapa Harus Kami & Statistik
 ========================= */
 
-.stats {
-  padding-top: 28px;
-  padding-bottom: 48px;
+.why-us {
+  padding: 88px 0 96px;
+  background: #0D151E;
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
 }
 
-.stats .container {
+.why-header {
   display: flex;
   justify-content: space-between;
-  gap: 32px;
+  align-items: flex-start;
+  gap: 56px;
+  margin-bottom: 60px;
 }
 
-.kartu-informasi {
+.why-intro {
   flex: 1;
-  text-align: left;
+  max-width: 540px;
 }
 
-.kartu-informasi h2 {
-  font-size: 46px;
+.why-intro h1 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 3.2vw, 44px);
   font-weight: 800;
-  color: #2E3E97;
-  margin-bottom: 8px;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.1;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.why-intro p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(241, 245, 249, 0.8);
+}
+
+.why-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(170px, 1fr));
+  gap: 32px 68px;
+  flex-shrink: 0;
+}
+
+.why-stat-item h2 {
+  margin: 0 0 6px;
+  font-size: clamp(34px, 3.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
-.kartu-informasi p {
-  font-size: 16px;
-  font-weight: 500;
-  color: #111827;
+.why-stat-item p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.72);
 }
 
-/* =========================
-   Mengapa Harus Bali Sunaran
-========================= */
-
+.why-showcase {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 530px;
+}
 
 .why-card {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 350px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0B1117;
+  overflow: hidden;
+  cursor: pointer;
+
   display: flex;
   flex-direction: column;
-  align-items: center;
+  justify-content: flex-start;
+
+  will-change: flex-grow, height, transform;
+  transition:
+    flex-grow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.why-icon {
-  width: 100px;
-  height: auto;
-  margin-bottom: 20px;
+.why-card:focus-visible {
+  outline: 2px solid #2396d8;
+  outline-offset: 3px;
 }
 
-.why-us {
-  text-align: center;
-  padding-top: 30px;
-  padding-bottom: 50px;
-}
-
-.why-us h1 {
-  font-size: 55px;
+.why-card-number {
+  position: absolute;
+  top: 26px;
+  left: 24px;
+  font-size: 60px;
   font-weight: 800;
-  margin-bottom: 20px;
-  font-family: "Playfair Display", serif;
-  letter-spacing: 5%;
-  padding-bottom: 5px;
-  color: #2E3E97;
+  line-height: 1;
+  color: #EAECEF;
+  user-select: none;
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 320ms ease,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.why-us p {
-  color: #505050;
-  margin-bottom: 5px;
-  font-size: 15px;
+.why-card.active {
+  flex-grow: 1.6;
+  height: 515px;
+  padding: 18px 20px 28px;
+  transform: scale(1.015);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+  z-index: 2;
 }
 
-.why-grid {
+.why-card.active .why-card-number {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.why-card-media-wrap {
   width: 100%;
-  margin-top: 40px;
-
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
+  max-height: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-10px) scale(0.96);
+  transition:
+    max-height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.why-card {
-  background: linear-gradient(
-    135deg,
-    #2E3E97,
-    #2E3E97
-  );
+.why-card.active .why-card-media-wrap {
+  max-height: 330px;
+  margin-bottom: 22px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
 
-  color: white;
+.why-card-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #D4D4D4;
+  border-radius: 12px;
+  overflow: hidden;
+}
 
-  padding: 30px 25px;
+.why-card-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-  border-radius: 20px;
+.why-card-body {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+}
 
+.why-card-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0B1117;
   text-align: left;
-
-  transition: 0.3s;
+  transition:
+    font-size 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.why-card:hover {
-  transform: translateY(-8px);
+.why-card.active .why-card-title {
+  font-size: 23px;
+  margin-bottom: 12px;
 }
 
-.icon {
-  font-size: 42px;
-  margin-bottom: 20px;
-  text-align: center;
+.why-card-desc-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.why-card h3 {
-  font-size: 22px;
-  margin-bottom: 15px;
-  text-align: center;
+.why-card.active .why-card-desc-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms, 120ms, 40ms;
 }
 
-.why-card p {
-  color: white;
-  line-height: 1.7;
-  text-align: center;
+.why-card-desc {
+  overflow: hidden;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #334155;
+  text-align: left;
 }
 
 /* =========================
@@ -143,6 +256,7 @@
   font-weight: 800;
   text-align: center;
   margin-bottom: 50px;
+  color: #ffffff;
 }
 
 .layanan-grid {
@@ -162,7 +276,7 @@
 
 .layanan-card:hover {
   transform: scale(1.03);
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
 }
 
 .layanan-card img {
@@ -181,6 +295,7 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
+  color: #ffffff;
 }
 
 .layanan-link {
@@ -225,6 +340,7 @@
   font-size: 50px;
   font-weight: 800;
   margin-bottom: 60px;
+  color: #ffffff;
 }
 
 .testimoni-grid {
@@ -242,12 +358,12 @@
 }
 
 .testimoni-grid::-webkit-scrollbar-track {
-  background: #eee;
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 10px;
 }
 
 .testimoni-grid::-webkit-scrollbar-thumb {
-  background: #2E3D94;
+  background: #2396d8;
   border-radius: 10px;
 }
 
@@ -255,8 +371,8 @@
   min-width: 400px;
   max-width: 400px;
 
-  background: #fff;
-  border: 1px solid #e5e5e5;
+  background: #141F2B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
 
   padding: 35px;
@@ -270,7 +386,7 @@
 
 .testimoni-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
 }
 
 .testimoni-card img {
@@ -286,22 +402,23 @@
 .testimoni-card h3 {
   font-size: 20px;
   margin-bottom: 5px;
+  color: #ffffff;
 }
 
 .testimoni-card span {
   font-size: 14px;
-  color: #666;
+  color: #94a3b8;
 }
 
 .testimoni-card p {
   margin-top: 25px;
   line-height: 1.8;
-  color: #555;
+  color: #cbd5e1;
 }
 
 .quote {
   font-size: 40px;
-  color: #2E3D94;
+  color: #2396d8;
   margin-top: 20px;
 }
 
@@ -322,6 +439,7 @@
   font-size: 50px;
   font-weight: 800;
   margin-bottom: 70px;
+  color: #ffffff;
 }
 
 .tentang-content {
@@ -343,7 +461,7 @@
   object-fit: cover;
 
   border-radius: 30px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 10px;
 }
 
@@ -351,10 +469,11 @@
   margin-top: 15px;
   font-size: 28px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .tentang-foto span {
-  color: #666;
+  color: #94a3b8;
   font-size: 16px;
 }
 
@@ -366,7 +485,7 @@
 .tentang-teks p {
   font-size: 18px;
   line-height: 1.9;
-  color: #333;
+  color: rgba(255, 255, 255, 0.82);
   text-align: left;
   margin-top: 40px;
 

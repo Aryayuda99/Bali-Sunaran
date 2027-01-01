@@ -12,7 +12,7 @@
   justify-content: space-between;
   align-items: center;
 
-  padding: 12px 50px;
+  padding: 12px clamp(20px, 5.2vw, 76px);
 
   z-index: 1000;
 
@@ -41,32 +41,32 @@
 
 .navbar.scrolled {
   top: 16px;
-  width: calc(100% - 48px);
-  max-width: 1200px;
+  width: calc(100% - clamp(40px, 10.4vw, 152px));
+  max-width: 1448px;
   padding: 10px 28px;
 
   border-radius: 999px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(255, 255, 255, 0.24) 55%,
-    rgba(255, 255, 255, 0.38) 100%
+    rgba(13, 21, 30, 0.82) 0%,
+    rgba(13, 21, 30, 0.62) 55%,
+    rgba(22, 36, 52, 0.75) 100%
   );
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.2);
   box-shadow:
-    0 12px 36px rgba(15, 23, 42, 0.12),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+    0 14px 38px rgba(0, 0, 0, 0.35),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .navbar.scrolled:hover {
-  border-color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 0.34);
   box-shadow:
-    0 16px 42px rgba(15, 23, 42, 0.16),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .logo {
@@ -141,6 +141,20 @@
   border-radius: 999px;
 }
 
+.navbar.scrolled .nav-links a {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.navbar.scrolled .nav-links a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.navbar.scrolled .nav-links a.active::after {
+  background: #2396d8;
+}
+
 .navbar button {
   padding: 10px 20px;
 
@@ -159,9 +173,18 @@
 
 .navbar.scrolled button {
   border-radius: 999px;
+  background: #2396d8;
+  color: #ffffff;
   box-shadow:
-    0 6px 18px rgba(46, 61, 148, 0.25),
+    0 6px 18px rgba(35, 150, 216, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.navbar.scrolled button:hover {
+  background: #1b82be;
+  box-shadow:
+    0 10px 24px rgba(35, 150, 216, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .navbar button:hover {
@@ -194,9 +217,13 @@
 }
 
 .navbar.transparent button {
-  background: transparent;
-
+  background: rgba(255, 255, 255, 0.1);
   color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+}
 
-  border: 2px solid white;
+.navbar.transparent button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
 }
